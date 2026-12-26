@@ -1,0 +1,75 @@
+:root {
+	color-scheme: light dark;
+	--site-header-height: 46px;
+	--site-footer-height: 33px;
+	--paper: light-dark(#f3f5f8, #141a24);
+	--ink: light-dark(#202b3e, #edf2fa);
+	--muted: light-dark(#526276, #a6b5c9);
+	--line: light-dark(#d1dbe6, #303d50);
+	--accent: light-dark(#4048d4, #a1adff);
+	--dot: light-dark(#71849f, #617590);
+	--surface: light-dark(#e8edf4, #222d3d);
+	--tile-edge: light-dark(#9aabc1, #526680);
+}
+
+@media (max-width: 800px) {
+	:root {
+		--site-header-height: 36px;
+	}
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-height: 100%;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.siteContent {
+	position: relative;
+	z-index: 1;
+	overflow: clip;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+button, a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+::selection {
+	background: #b9d9f3;
+	color: #202b3e;
+}

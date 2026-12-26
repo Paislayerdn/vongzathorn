@@ -1,0 +1,34 @@
+.header, .brand, .actions {
+	display: flex;
+	align-items: center;
+}
+
+.header {
+	min-height: var(--site-header-height);
+	justify-content: space-between;
+	gap: 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+.brand {
+	gap: 12px;
+	font-size: clamp(16px, 2.1vw, 27px);
+	font-weight: 750;
+	letter-spacing: -.075em;
+}
+
+.brand img {
+	width: calc(var(--site-header-height) - 8px);
+	height: calc(var(--site-header-height) - 8px);
+}
+
+.actions {
+	gap: 12px;
+}
+
+@media (max-width: 400px) {
+	.brand {
+		font-size: 15px;
+		gap: 7px;
+	}
+}

@@ -1,0 +1,22 @@
+.footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: var(--site-footer-height);
+	padding-inline: var(--page-gutter, clamp(24px, 5vw, 70px));
+	gap: 12px;
+	border-top: 1px solid var(--line);
+	background: var(--paper);
+	color: var(--muted);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 10px;
+	letter-spacing: .085em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 400px) {
+	.footer {
+		font-size: 9px;
+	}
+}

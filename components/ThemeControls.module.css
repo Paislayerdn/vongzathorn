@@ -1,0 +1,25 @@
+.toggle {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 6px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: var(--paper);
+	color: var(--ink);
+	transition: background-color .2s ease;
+}
+
+.toggle:hover {
+	background: var(--surface);
+}
+
+.toggle svg {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
