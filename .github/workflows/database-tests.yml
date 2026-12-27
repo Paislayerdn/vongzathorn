@@ -1,0 +1,41 @@
+name: Database tests
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/database-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/database-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - name: Start disposable Supabase stack
+        id: start
+        run: |
+          supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1 || {
+            echo "Supabase startup failed. Check the runner and CLI configuration."
+            exit 1
+          }
+      - name: Lint database
+        run: supabase db lint --schema public,vva_private --fail-on error
+      - name: Run authorization and lifecycle tests
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: supabase test db
+      - name: Stop disposable stack
+        if: always()
+        run: supabase stop --no-backup

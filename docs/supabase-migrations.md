@@ -4,12 +4,19 @@ The two migrations in `supabase/migrations/` define VVA Core and Timekeeper. The
 
 ## Local verification
 
+The same disposable Supabase tests can run on a GitHub Actions runner using
+`.github/workflows/database-tests.yml`. The workflow needs no hosted Supabase
+credentials and never deploys migrations. It runs on relevant pull requests,
+pushes to main, or manual dispatch. GitHub Actions usage may count toward the
+repository's available minutes. A successful CI run can replace running the
+stack on a developer's computer.
+
 Use Supabase CLI 3.7.0 or a compatible version that supports `config.jsonc`, with Docker or Podman running. Run these commands from the VVA repository root.
 
 ```cmd
 supabase start
 supabase migration list
-supabase db lint --fail-on error
+supabase db lint --schema public,vva_private --fail-on error
 supabase test db
 ```
 
