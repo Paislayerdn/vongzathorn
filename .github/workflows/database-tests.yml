@@ -5,11 +5,15 @@ on:
     paths:
       - 'supabase/**'
       - '.github/workflows/database-tests.yml'
+      - 'core/auth/**'
+      - 'scripts/test-auth-local.mjs'
   push:
     branches: [main]
     paths:
       - 'supabase/**'
       - '.github/workflows/database-tests.yml'
+      - 'core/auth/**'
+      - 'scripts/test-auth-local.mjs'
   workflow_dispatch:
 
 permissions:
@@ -36,6 +40,11 @@ jobs:
       - name: Run authorization and lifecycle tests
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         run: supabase test db
+      - name: Test local Auth integration
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: |
+          supabase status -o env > "$RUNNER_TEMP/supabase-status.env"
+          SUPABASE_STATUS_FILE="$RUNNER_TEMP/supabase-status.env" node scripts/test-auth-local.mjs
       - name: Stop disposable stack
         if: always()
         run: supabase stop --no-backup

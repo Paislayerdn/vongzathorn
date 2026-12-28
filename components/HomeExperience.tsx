@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ModuleMap } from "./ModuleMap";
 import { DotField } from "./DotField";
 import { SiteHeader } from "./SiteHeader";
@@ -27,11 +28,14 @@ export function HomeExperience({ year }: { year: number }) {
 		<div className={styles.page}>
 			<DotField />
 			<SiteHeader actions={
-					focused && (
+				<>
+					<Link href="/account">Account</Link>
+					{focused && (
 						<button ref={restoreButton} className={styles.restore} type="button" onClick={() => setMapFocus(false)}>
 							Show introduction
 						</button>
-					)
+					)}
+				</>
 			} />
 
 			<main className={`${styles.main} ${focused ? styles.focused : ""}`}>

@@ -140,5 +140,23 @@ do $$ begin
 end $$;
 select ok(vva_private.live_actor() is null, 'password completion requires a fresh sign-in');
 reset role;
+select ok(not has_function_privilege('authenticated', 'public.vva_bootstrap_owner(uuid,text,text)', 'execute'),
+	'owner bootstrap is server-only');
+select ok(not has_function_privilege('authenticated', 'public.vva_auth_rate_limit(text,integer,integer)', 'execute'),
+	'rate limit storage is server-only');
+select ok(public.vva_auth_rate_limit(repeat('a',64), 2, 60), 'first rate limit attempt allowed');
+select ok(public.vva_auth_rate_limit(repeat('a',64), 2, 60), 'second rate limit attempt allowed');
+select ok(not public.vva_auth_rate_limit(repeat('a',64), 2, 60), 'excess rate limit attempt blocked');
+do $$ declare j record; begin
+	select * into j from public.vva_claim_auth_sync();
+	perform set_config('test.job_user', j.user_id::text, true);
+	perform set_config('test.job_revision', j.revision::text, true);
+	perform set_config('test.job_lease', j.lease_token::text, true);
+end $$;
+select ok(current_setting('test.job_lease') is not null, 'auth sync job is leased');
+select public.vva_finish_auth_sync(current_setting('test.job_user')::uuid,
+	current_setting('test.job_revision')::uuid, current_setting('test.job_lease')::uuid, true);
+select ok(not exists(select 1 from vva_private.auth_sync_jobs where user_id = current_setting('test.job_user')::uuid
+	and revision = current_setting('test.job_revision')::uuid), 'completed auth sync job is removed');
 select * from finish();
 rollback;

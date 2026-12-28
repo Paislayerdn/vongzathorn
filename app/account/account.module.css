@@ -1,0 +1,99 @@
+.page {
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+}
+
+.page > header, .page > footer {
+	padding-inline: clamp(24px, 5vw, 70px);
+}
+
+.content {
+	width: min(100%, 850px);
+	margin-inline: auto;
+	padding: clamp(32px, 6vw, 80px) clamp(24px, 5vw, 60px);
+	flex: 1;
+}
+
+.content h1 {
+	font-size: clamp(36px, 6vw, 70px);
+	letter-spacing: -.06em;
+	margin: 0 0 24px;
+}
+
+.content h2 {
+	margin: 0 0 14px;
+}
+
+.content p {
+	color: var(--muted);
+	line-height: 1.5;
+}
+
+.content a, .link {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.section {
+	margin-block: 26px;
+	padding: 22px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+}
+
+.form {
+	display: grid;
+	gap: 12px;
+	margin-block: 12px;
+}
+
+.form label {
+	display: grid;
+	gap: 5px;
+	font-size: 14px;
+}
+
+.form input, .form select {
+	width: 100%;
+	padding: 9px 11px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+}
+
+.form button, .button {
+	justify-self: start;
+	padding: 9px 15px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--paper);
+	color: var(--accent);
+}
+
+.form button:disabled {
+	opacity: .6;
+	cursor: wait;
+}
+
+.error {
+	color: light-dark(#a61930, #ff9caf) !important;
+}
+
+.secret {
+	overflow-wrap: anywhere;
+	padding: 10px;
+	border: 1px solid var(--line);
+	user-select: all;
+}
+
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}

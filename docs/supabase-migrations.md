@@ -48,7 +48,9 @@ Apply with `supabase db push --remote` only after explicit deployment approval. 
 
 ## Trusted Auth integration
 
-The migrations provide database authorization and RPCs. The application still needs trusted server routes and an Auth synchronization worker before account management is ready for use.
+The migrations provide database authorization and RPCs. See
+`docs/authentication.md` for the trusted server routes, Auth synchronization,
+configuration and Owner bootstrap.
 
 - Create Auth accounts through the Admin API with a random internal email identifier, a generated initial password and email confirmation. Validate the placeholder domain against the local Auth version. Provision the matching profile through `vva_provision_profile`. Handle partial failures without leaving usable orphan accounts.
 - Resolve usernames using the service-only `vva_login_identifier` RPC and perform password sign-in through Supabase Auth. Use generic failure responses, rate limits and TLS. Never log passwords or return internal identifiers in the login response.
